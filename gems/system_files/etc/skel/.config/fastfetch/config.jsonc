@@ -1,0 +1,138 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "display": {
+    "separator": ": ",
+    /*"color": {
+     "keys": "blue",
+    },*/
+    "bar": {
+      "char": {
+        "elapsed": "󰝤"
+      }
+    },
+    "percent": {
+      "type": 2
+    }
+  },
+  "logo": {
+    "type": "small",
+    "padding": {
+      "top": 1,
+      "left": 1,
+      "right": 2
+    }
+
+
+  },
+  "modules": [
+    {
+      "type": "title",
+      "color": {
+        "user": "red",
+        "at": "white",
+        "host": "red"
+      }
+    },
+    "break",
+    {
+      "type": "os",
+      "format": "{name} {version}"
+      //"keyColor": "green",
+    },
+    {
+      "type": "kernel",
+      "format": "{1} {2}"
+      //"keyColor": "yellow",
+    },
+    {
+      "type": "uptime"
+      //"keyColor": "red",
+    },
+    {
+      "type": "command",
+      "key": "System Age",
+      "text": "hourglass"
+      //"shell": "powershell.exe -NoLogo -Command"
+      //"keyColor": "magenta",
+    },
+    /*{
+      "type": "command",
+      "key": "Left",
+      "text": "hourglass -c",
+      "shell": "/usr/bin/bash",
+      //"keyColor": "cyan",
+    },*/
+    //{
+    //  "type": "command",
+    //  "key": " ",
+    //  "text": "profiledetect -n",
+    //  "shell": "/usr/bin/bash",
+      //"keyColor": "cyan",
+    //},
+    "break",
+    {
+      "type": "host"
+      //"keyColor": "red",
+    },
+    {
+      "type": "cpu",
+      "key": "CPU"
+      //"keyColor": "green",
+    },
+    {
+      "type": "gpu",
+      "format": "{type}: {name}"
+      //"keyColor": "yellow",
+    },
+    /*{
+      "type": "command",
+      "key": " ",
+      "text": "imageinfo --no-text",
+      "shell": "/usr/bin/bash",
+    },*/
+    {
+      "type": "memory"
+      //"keyColor": "white",
+    },
+    {
+      "type": "disk"
+      //"key": " ",
+      //"format": "{name}",
+      //"keyColor": "green",
+    },
+    "break",
+    {
+      "type": "de"
+      //"keyColor": "cyan",
+    },
+    {
+      "type": "wm"
+    },
+    {
+      "type": "shell"
+      //"keyColor": "magenta",
+    },
+    // {
+    //   "type": "terminal",
+    //   "key": " ",
+    //   //"keyColor": "yellow",
+    // },
+    {
+      "type": "packages",
+      "format": "{all} (pkgs)"
+      //"keyColor": "red",
+    },
+    // {
+    //   "type": "editor",
+    //   "key": " ",
+    //   "format": "{name} {version}",
+    //   //"keyColor": "green",
+    // },
+    "break",
+    {
+      "type": "colors",
+      "paddingLeft": 2,
+      "symbol": "star"
+    }
+  ]
+}

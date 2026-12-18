@@ -1,0 +1,19 @@
+FROM docker.io/library/debian:unstable AS bootc-builder
+COPY gems/scripts/bootstrap/00-bootc.sh /tmp/00-bootc.sh
+RUN bash /tmp/00-bootc.sh
+
+FROM scratch AS ctx
+COPY gems /gems
+
+FROM docker.io/library/debian:unstable AS base
+
+FROM base AS system
+
+ARG DEBIAN_FRONTEND=noninteractive
+
+#include "gems/scripts/build.Containerfile"
+
+RUN echo 'root:test' | chpasswd
+
+LABEL containers.bootc 1
+RUN bootc container lint --no-truncate

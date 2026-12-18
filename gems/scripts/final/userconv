@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+
+import os
+
+PASSWD_FILE = "/etc/passwd"
+GROUP_FILE = "/etc/group"
+SYSUSERSD_FOLDER = "./sysusers.d"
+
+def extract_data(file: str) -> list[str]:
+    with open(file, 'r') as content:
+        content_lines = []
+
+        for line in content:
+            list.append(content_lines, line)
+        return content_lines
+
+
+def create_conf(name: str, content: str): 
+    if not os.path.exists(SYSUSERSD_FOLDER):
+        os.mkdir(SYSUSERSD_FOLDER)
+
+    path = format(f"{SYSUSERSD_FOLDER}/{name}.conf")
+
+    with open(path, 'a') as f:
+        f.write(content)
+
+def main():
+    for user in extract_data(PASSWD_FILE):
+        user = user.replace("\n", "")
+
+        parts = user.split(":")
+
+        if len(parts) >= 7:
+            username = parts[0]
+            uid = parts[2]
+            gid = parts[3]
+            description = parts[4]
+            home_dir = parts[5]
+            shell = parts[6]
+
+            write_line: str
+
+            if description == "":
+                write_line = format(f"u {username} {uid}:{gid} - {home_dir} {shell}\n")
+            else:
+                write_line = format(f"u {username} {uid}:{gid} \"{description.replace('"', "\\\"")}\" {home_dir} {shell}\n")
+
+            print(f"Creating config for user {username}")            
+            create_conf(username, write_line)
+
+    for group in extract_data(GROUP_FILE):
+        group = group.replace("\n", "")
+
+        parts = group.split(":")
+
+        if len(parts) >= 4:
+            groupname = parts[0]
+            gid = parts[2]
+            members = parts[3]
+
+            print(f"Creating config for group {groupname}")
+
+            write_line = format(f"g {groupname} {gid}\n")
+
+
+            create_conf(groupname, write_line)
+
+            if members is not "":
+                for member in members.split(","):
+                    member_line = format(f"m {groupname} {member}\n")
+
+                    create_conf(groupname, member_line)     
+
+
+if __name__ == "__main__":
+    main()
