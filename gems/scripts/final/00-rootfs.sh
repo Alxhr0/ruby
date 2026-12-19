@@ -64,7 +64,7 @@ EOF
 
 systemctl enable snap.mount
 
-mkdir -p /sysroot /boot /usr/lib/ostree /var
+mkdir -p /sysroot /boot /usr/lib/ostree /var /nix
 
 ln -sT sysroot/ostree /ostree && ln -sT var/srv /srv && ln -sT ../var/usrlocal /usr/local
 
