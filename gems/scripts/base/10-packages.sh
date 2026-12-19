@@ -3,8 +3,8 @@
 set -ouex pipefail
 
 CORE_PKGS=(
-    btrfs-progs 
-    bubblewrap 
+    btrfs-progs
+    bubblewrap
     dosfstools
     e2fsprogs
     fdisk
@@ -16,7 +16,7 @@ CORE_PKGS=(
     systemd
     systemd-boot*
     systemd-resolved
-    xfsprogs 
+    xfsprogs
     libostree-dev
     sudo
     network-manager
@@ -57,6 +57,5 @@ echo "Installing Pacstall."
 
 echo -e "y\n" | bash -c "$(curl -fsSL https://pacstall.dev/q/install)"
 pacstall -A "https://github.com/alxhr0/aurora"
-
 
 DEBIAN_FRONTEND=noninteractive pacstall --quiet --nosandbox --disable-prompts -I hourglass

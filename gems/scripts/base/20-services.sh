@@ -13,4 +13,3 @@ systemctl disable sshd
 
 systemctl mask libvirtd-tls.socket libvirtd-tcp.socket
 systemctl mask systemd-firstboot.service systemd-networkd
-

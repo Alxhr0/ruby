@@ -7,5 +7,4 @@ PACKAGES=(
     openrgb
 )
 
-
 DEBIAN_FRONTEND=noninteractive apt install -y "${PACKAGES[@]}"

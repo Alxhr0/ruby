@@ -40,7 +40,6 @@ d /var/lib/libvirt          0755 root root -
 d /var/lib/libvirt/secrets  0700 root root -
 EOF
 
-
 rm -rf /boot /usr/local /srv /var /usr/lib/sysimage/log
 
 rm -rf /snap
@@ -70,7 +69,7 @@ ln -sT sysroot/ostree /ostree && ln -sT var/srv /srv && ln -sT ../var/usrlocal /
 
 echo "$(for dir in opt srv usrlocal; do echo "d /var/$dir 0755 root root -"; done)" | tee -a "/usr/lib/tmpfiles.d/bootc-base-dirs.conf"
 
-cat > /usr/lib/tmpfiles.d/var-lock.conf <<'EOF'
+cat >/usr/lib/tmpfiles.d/var-lock.conf <<'EOF'
 L /var/lock - - - - ../run/lock
 EOF
 

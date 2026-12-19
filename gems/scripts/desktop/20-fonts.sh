@@ -2,7 +2,6 @@
 
 set -ouex pipefail
 
-
 FONTS=(
     fonts-noto-*
     fonts-jetbrains-mono

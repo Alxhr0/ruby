@@ -40,6 +40,6 @@ REMOVE_PACKAGES=(
     kwrite
 )
 
-DEBIAN_FRONTEND=noninteractive apt remove  -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y "${REMOVE_PACKAGES[@]}"
+DEBIAN_FRONTEND=noninteractive apt remove -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y "${REMOVE_PACKAGES[@]}"
 
 systemctl enable plasmalogin

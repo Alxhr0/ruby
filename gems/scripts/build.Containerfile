@@ -3,13 +3,13 @@ FROM docker.io/library/debian:unstable AS base
 COPY --from=builder-repo /artifacts/apt-repo/ /usr/share/base/apt-repo/
 
 RUN printf '%s\n' \
-      'Types: deb' \
-      'URIs: file:/usr/share/base/apt-repo' \
-      'Suites: stable' \
-      'Components: main' \
-      'Architectures: amd64' \
-      'Signed-By: /usr/share/base/apt-repo/keyring.gpg' \
-      > /etc/apt/sources.list.d/builder.sources \
+    'Types: deb' \
+    'URIs: file:/usr/share/base/apt-repo' \
+    'Suites: stable' \
+    'Components: main' \
+    'Architectures: amd64' \
+    'Signed-By: /usr/share/base/apt-repo/keyring.gpg' \
+    > /etc/apt/sources.list.d/builder.sources \
     && apt update \
     && DEBIAN_FRONTEND=noninteractive apt install -y --no-install-recommends bootc
 
