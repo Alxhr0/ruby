@@ -33,6 +33,7 @@ CORE_PKGS=(
     kmscon
     just
     dialog
+    plymouth
 )
 
 DEBIAN_FRONTEND=noninteractive apt install -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y "${CORE_PKGS[@]}"
