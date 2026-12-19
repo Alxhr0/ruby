@@ -8,4 +8,4 @@ NVIDIA=(
     nvidia-driver-cuda
 )
 
-apt install -y "${NVIDIA[@]}"
+DEBIAN_FRONTEND=noninteractive apt install -y "${NVIDIA[@]}"
