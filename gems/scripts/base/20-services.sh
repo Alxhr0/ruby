@@ -2,7 +2,7 @@
 
 set -ouex pipefail
 
-systemctl enable NetworkManager snapd snapd.apparmor
+systemctl enable NetworkManager snapd snapd.apparmor setup-nix
 
 systemctl disable getty@.service
 systemctl enable kmsconvt@.service
