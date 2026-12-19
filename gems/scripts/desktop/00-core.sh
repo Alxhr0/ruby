@@ -22,6 +22,7 @@ PACKAGES=(
     kdepim-runtime
     kdepim-addons
     merkuro
+    ark
     klassy
 )
 
