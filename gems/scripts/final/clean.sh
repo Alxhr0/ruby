@@ -2,7 +2,16 @@
 
 set -ouex pipefail
 
+PACKAGES=(
+    build-essential
+)
+
+DEBIAN_FRONTEND=noninteractive apt remove -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y "${PACKAGES[@]}"
+
 gtk-update-icon-cache
+
+# Remove SSH keys
+rm -v /etc/ssh/*_key /etc/ssh/*.pub
 
 # Keep the dpkg database with the image instead of in /var
 if [[ -d /var/lib/dpkg && ! -L /var/lib/dpkg ]]; then

@@ -23,3 +23,4 @@ CARGO_OPTIONS=()
 
 
 make bin CARGO_OPTIONS="${CARGO_OPTIONS[*]}" install-all DESTDIR=/output DISABLE_DOCS=1
+

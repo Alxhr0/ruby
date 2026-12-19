@@ -4,7 +4,7 @@ import os
 
 PASSWD_FILE = "/etc/passwd"
 GROUP_FILE = "/etc/group"
-SYSUSERSD_FOLDER = "./sysusers.d"
+SYSUSERSD_FOLDER = "/usr/lib/sysusers.d"
 
 def extract_data(file: str) -> list[str]:
     with open(file, 'r') as content:

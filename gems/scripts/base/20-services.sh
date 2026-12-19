@@ -4,4 +4,11 @@ set -ouex pipefail
 
 systemctl enable NetworkManager snapd snapd.apparmor
 
-systemctl mask systemd-firstboot.service
+systemctl disable getty@.service
+systemctl enable kmsconvt@.service
+
+systemctl disable sshd
+
+systemctl mask libvirtd-tls.socket libvirtd-tcp.socket
+systemctl mask systemd-firstboot.service systemd-networkd
+

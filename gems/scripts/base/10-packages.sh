@@ -25,13 +25,17 @@ CORE_PKGS=(
     jq
     yq
     ostree
+    locales-all
     locales
     vim
     curl
     gpg
+    kmscon
+    just
+    dialog
 )
 
-apt install -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y "${CORE_PKGS[@]}"
+DEBIAN_FRONTEND=noninteractive apt install -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y "${CORE_PKGS[@]}"
 
 PKGS=(
     fastfetch
@@ -39,13 +43,14 @@ PKGS=(
     eza
     bat
     btop
+    htop
     wget
     distrobox
     zoxide
     fd-find
 )
 
-apt install -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y "${PKGS[@]}"
+DEBIAN_FRONTEND=noninteractive apt install -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y "${PKGS[@]}"
 
 echo "Installing Pacstall."
 
@@ -53,4 +58,4 @@ echo -e "y\n" | bash -c "$(curl -fsSL https://pacstall.dev/q/install)"
 pacstall -A "https://github.com/alxhr0/aurora"
 
 
-pacstall --quiet --nosandbox --disable-prompts -I hourglass
+DEBIAN_FRONTEND=noninteractive pacstall --quiet --nosandbox --disable-prompts -I hourglass

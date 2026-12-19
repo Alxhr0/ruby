@@ -70,6 +70,10 @@ ln -sT sysroot/ostree /ostree && ln -sT var/srv /srv && ln -sT ../var/usrlocal /
 
 echo "$(for dir in opt srv usrlocal; do echo "d /var/$dir 0755 root root -"; done)" | tee -a "/usr/lib/tmpfiles.d/bootc-base-dirs.conf"
 
+cat > /usr/lib/tmpfiles.d/var-lock.conf <<'EOF'
+L /var/lock - - - - ../run/lock
+EOF
+
 printf "d /run/media 0755 root root -" | tee -a "/usr/lib/tmpfiles.d/bootc-base-dirs.conf"
 
 printf '[composefs]\nenabled = yes\n[sysroot]\nreadonly = true\n' | tee "/usr/lib/ostree/prepare-root.conf"

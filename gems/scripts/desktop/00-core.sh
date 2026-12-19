@@ -18,19 +18,26 @@ PACKAGES=(
     plasma-discover-backend-fwupd
     plasma-login-manager
     plasma-workspace-wallpapers
-    #klassy
+    akonadi-backend-mysql
+    kdepim-runtime
+    kdepim-addons
+    merkuro
+    klassy
 )
 
-apt install -t experimental -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y "${PACKAGES[@]}"
+DEBIAN_FRONTEND=noninteractive apt install -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y "${PACKAGES[@]}"
 
+# Remove PackageKit backend for Discover
+rm -v /usr/lib/x86_64-linux-gnu/qt6/plugins/discover/packagekit-backend.so /usr/lib/x86_64-linux-gnu/qt6/plugins/discover-notifier/DiscoverPackageKitNotifier.so
 
-pacstall --quiet --nosandbox --disable-prompts -I kf6-servicemenus-imagetools deepinv20-white-cursors-git
+DEBIAN_FRONTEND=noninteractive pacstall --quiet --nosandbox --disable-prompts -I kf6-servicemenus-imagetools deepinv20-white-cursors-git
 
 REMOVE_PACKAGES=(
     konqueror
     kfind
+    kwrite
 )
 
-apt remove  -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y "${REMOVE_PACKAGES[@]}"
+DEBIAN_FRONTEND=noninteractive apt remove  -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y "${REMOVE_PACKAGES[@]}"
 
 systemctl enable plasmalogin
