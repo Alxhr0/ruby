@@ -24,6 +24,7 @@ PACKAGES=(
     merkuro
     ark
     klassy
+    plasma-widgets-addons
 )
 
 DEBIAN_FRONTEND=noninteractive apt install -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y "${PACKAGES[@]}"
