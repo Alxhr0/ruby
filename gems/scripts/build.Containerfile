@@ -31,6 +31,7 @@ RUN bash /tmp/scripts/base/drivers/nvidia.sh
 COPY gems/scripts/base/10-packages.sh /tmp/scripts/base/10-packages.sh
 RUN bash /tmp/scripts/base/10-packages.sh
 
+COPY gems/system_files/ /
 COPY gems/scripts/base/20-services.sh /tmp/scripts/base/20-services.sh
 RUN bash /tmp/scripts/base/20-services.sh
 
