@@ -25,6 +25,7 @@ PACKAGES=(
     ark
     klassy
     plasma-widgets-addons
+    kde-config-tablet
 )
 
 DEBIAN_FRONTEND=noninteractive apt install -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y "${PACKAGES[@]}"
