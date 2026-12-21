@@ -1,5 +1,3 @@
-FROM ghcr.io/huntedraven7/builder:${BUILDER_CHANNEL:-testing} AS builder-repo
-
 FROM scratch AS ctx
 COPY gems /gems
 
@@ -7,12 +5,8 @@ FROM docker.io/library/debian:unstable AS base
 
 FROM base AS system
 
-ARG DEBIAN_FRONTEND=noninteractive
-
 # 1. Bring in the included build file first so it doesn't overwrite your setup
 #include "gems/scripts/build.Containerfile"
-
-# 2. Copy and install bootc AFTER the include/base setup in the final stage
 
 RUN echo 'root:test' | chpasswd
 

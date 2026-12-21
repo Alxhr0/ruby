@@ -2,22 +2,10 @@
 
 set -ouex pipefail
 
-apt update -y
+install -m 0755 -d /etc/apt/keyrings
+curl -fsSL https://quinn.tarxz.zip/gems/repo.gpg | gpg --dearmor -o /etc/apt/keyrings/gems.gpg
+echo "deb [signed-by=/etc/apt/keyrings/gems.gpg arch=amd64] https://quinn.tarxz.zip/gems sid main" | tee /etc/apt/sources.list.d/gems.list
 
-apt install -y git curl make cargo build-essential go-md2man libzstd-dev pkgconf dracut libostree-dev ostree libclang-dev
+apt update
 
-# renovate: datasource=github-tags depName=bootc-dev/bootc
-BOOTC_VERSION="v1.17.6"
-
-mkdir -pv src
-cd src
-
-git clone --depth 1 --branch ${BOOTC_VERSION} "https://github.com/bootc-dev/bootc.git" bootc
-cd bootc
-
-# bootc's release profile keeps debug info for split debuginfo packages, which we don't build.
-export CARGO_PROFILE_RELEASE_DEBUG=false
-
-CARGO_OPTIONS=()
-
-make bin CARGO_OPTIONS="${CARGO_OPTIONS[*]}" install-all DESTDIR=/output DISABLE_DOCS=1
+DEBIAN_FRONTEND=noninteractive apt install -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y bootc
