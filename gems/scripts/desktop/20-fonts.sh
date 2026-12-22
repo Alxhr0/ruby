@@ -6,17 +6,19 @@ FONTS=(
     fonts-noto-*
     fonts-jetbrains-mono
 )
-
+q
 DEBIAN_FRONTEND=noninteractive apt install -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y "${FONTS[@]}"
 
-wget https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/IosevkaTerm.tar.xz -P /tmp
-mkdir -pv /usr/share/fonts/iosevkaterm
-tar -xvf /tmp/IosevkaTerm.tar.xz -C /usr/share/fonts/iosevkaterm
+NERD_FONTS=(
+    Iosevka
+    IosevkaTerm
+    JetBrainsMono
+)
 
-wget https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/Iosevka.tar.xz -P /tmp
-mkdir -pv /usr/share/fonts/iosevka
-tar -xvf /tmp/Iosevka.tar.xz -C /usr/share/fonts/iosevka
+LATEST_VERSION=$(curl -s https://api.github.com/repos/ryanoasis/nerd-fonts/releases/latest | jq -r .tag_name)
 
-wget https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/JetBrainsMono.tar.xz -P /tmp
-mkdir -pv /usr/share/fonts/jetbrains
-tar -xvf /tmp/JetBrainsMono.tar.xz -C /usr/share/fonts/jetbrains
+for font in "${NERD_FONTS[@]}"; do
+    wget https://github.com/ryanoasis/nerd-fonts/releases/download/"${LATEST_VERSION}"/"${font}".tar.xz -P /tmp
+    mkdir -pv /usr/share/fonts/"${font}"
+    tar -xvf /tmp/"${font}".tar.xz -C /usr/share/fonts/"${font}"
+done
