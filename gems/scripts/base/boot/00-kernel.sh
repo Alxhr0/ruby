@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-source ..//tmp/scripts/assets/package.sh
+source /tmp/scripts/assets/package.sh
 
 set -ouex pipefail
 
