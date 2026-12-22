@@ -8,17 +8,17 @@ pkgin() {
 
 pkgrm() {
     packages=("$@")
-    
+
     DEBIAN_FRONTEND=noninteractive apt remove -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y "${packages[@]}"
 }
 
 pkgarm() {
-   DEBIAN_FRONTEND=noninteractive apt autoremove -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y
+    DEBIAN_FRONTEND=noninteractive apt autoremove -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y
 }
 
 pkgpurge() {
     packages=("$@")
-    
+
     DEBIAN_FRONTEND=noninteractive apt purge -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y "${packages[@]}"
 }
 
@@ -26,11 +26,10 @@ pkgup() {
     apt update
 }
 
-pkgupg() {    
+pkgupg() {
     DEBIAN_FRONTEND=noninteractive apt upgrade -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y
 }
 
 pkgclean() {
     apt clean -y
 }
-

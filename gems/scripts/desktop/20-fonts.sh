@@ -6,7 +6,7 @@ FONTS=(
     fonts-noto-*
     fonts-jetbrains-mono
 )
-q
+
 pkgin "${FONTS[@]}"
 
 NERD_FONTS=(
