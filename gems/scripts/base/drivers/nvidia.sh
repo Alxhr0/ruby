@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
 set -ouex pipefail
+source ..//tmp/scripts/assets/package.sh
 
 NVIDIA=(
     nvidia-driver
@@ -8,4 +9,4 @@ NVIDIA=(
     nvidia-driver-cuda
 )
 
-DEBIAN_FRONTEND=noninteractive apt install -y "${NVIDIA[@]}"
+pkgin "${NVIDIA[@]}"

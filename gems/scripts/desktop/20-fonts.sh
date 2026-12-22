@@ -7,7 +7,7 @@ FONTS=(
     fonts-jetbrains-mono
 )
 q
-DEBIAN_FRONTEND=noninteractive apt install -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y "${FONTS[@]}"
+pkgin "${FONTS[@]}"
 
 NERD_FONTS=(
     Iosevka

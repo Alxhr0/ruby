@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 
 set -ouex pipefail
+source /tmp/scripts/assets/package.sh
 
 # Sync repos again in case a mirror sync is in progress
-apt update
+pkgup
 
 PACKAGES=(
     kde-plasma-desktop
@@ -28,7 +29,7 @@ PACKAGES=(
     kde-config-tablet
 )
 
-DEBIAN_FRONTEND=noninteractive apt install -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y "${PACKAGES[@]}"
+pkgin "${PACKAGES[@]}"
 
 # Remove PackageKit backend for Discover
 rm -v /usr/lib/x86_64-linux-gnu/qt6/plugins/discover/packagekit-backend.so /usr/lib/x86_64-linux-gnu/qt6/plugins/discover-notifier/DiscoverPackageKitNotifier.so
@@ -41,6 +42,6 @@ REMOVE_PACKAGES=(
     kwrite
 )
 
-DEBIAN_FRONTEND=noninteractive apt remove -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y "${REMOVE_PACKAGES[@]}"
+pkgrm "${REMOVE_PACKAGES[@]}"
 
 systemctl enable plasmalogin

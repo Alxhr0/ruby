@@ -6,8 +6,8 @@ PACKAGES=(
     build-essential
 )
 
-DEBIAN_FRONTEND=noninteractive apt remove -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y "${PACKAGES[@]}"
-DEBIAN_FRONTEND=noninteractive apt autoremove -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y
+pkgrm "${PACKAGES[@]}"
+pkgarm
 
 gtk-update-icon-cache
 

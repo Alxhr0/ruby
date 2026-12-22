@@ -1,5 +1,7 @@
 FROM docker.io/library/debian:unstable AS base
 
+COPY gems/scripts/assets/package.sh /tmp/scripts/assets/package.sh
+
 COPY gems/scripts/base/00-files.sh /tmp/scripts/base/00-files.sh
 RUN --mount=type=bind,from=ctx,source=/gems,target=/ctx/gems \
     bash /tmp/scripts/base/00-files.sh

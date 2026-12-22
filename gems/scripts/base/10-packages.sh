@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
 set -ouex pipefail
+source /tmp/scripts/assets/package.sh
 
 CORE_PKGS=(
     btrfs-progs
@@ -36,7 +37,7 @@ CORE_PKGS=(
     plymouth
 )
 
-DEBIAN_FRONTEND=noninteractive apt install -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y "${CORE_PKGS[@]}"
+pkgin "${CORE_PKGS[@]}"
 
 PKGS=(
     fastfetch
@@ -51,7 +52,7 @@ PKGS=(
     fd-find
 )
 
-DEBIAN_FRONTEND=noninteractive apt install -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y "${PKGS[@]}"
+pkgin "${PKGS[@]}"
 
 echo "Installing Pacstall."
 
