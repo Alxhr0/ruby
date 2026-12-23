@@ -6,6 +6,7 @@ _build-*/**
 *_rpm-ostree_*
 /system
 /test.sh
+/test.nu
 
 # Devenv
 .devenv*

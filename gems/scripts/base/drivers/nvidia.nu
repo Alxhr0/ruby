@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 
-set -ouex pipefail
-source ..//tmp/scripts/assets/package.sh
+source ../../assets/live.nu
+source ../../assets/package.nu
 
-NVIDIA=(
+
+let NVIDIA = [
     nvidia-driver
     nvidia-kernel-open-dkms
     nvidia-driver-cuda
-)
+]
 
-pkgin "${NVIDIA[@]}"
+pkgin $NVIDIA

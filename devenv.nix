@@ -8,7 +8,7 @@
 
 {
   # https://devenv.sh/packages/
-  packages = with pkgs; [ shellcheck shfmt black ];
+  packages = with pkgs; [ shellcheck shfmt black nushell ];
 
   languages.shell = {
     enable = true;

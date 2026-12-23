@@ -1,51 +1,56 @@
 FROM docker.io/library/debian:unstable AS base
 
-COPY gems/scripts/assets/package.sh /tmp/scripts/assets/package.sh
+# Bootstrap Nushell
+COPY gems/scripts/bootstrap/00-nushell.sh /tmp/scripts/bootstrap/00-nushell.sh
+RUN  bash /tmp/scripts/bootstrap/00-nushell.sh
 
-COPY gems/scripts/base/00-files.sh /tmp/scripts/base/00-files.sh
+COPY gems/scripts/assets/live.nu /tmp/scripts/assets/live.nu
+COPY gems/scripts/assets/package.nu /tmp/scripts/assets/package.nu
+
+COPY gems/scripts/base/00-files.nu /tmp/scripts/base/00-files.nu
 RUN --mount=type=bind,from=ctx,source=/gems,target=/ctx/gems \
-    bash /tmp/scripts/base/00-files.sh
+    nu /tmp/scripts/base/00-files.nu
 
-COPY gems/scripts/base/00-repos.sh /tmp/scripts/base/00-repos.sh
-RUN bash /tmp/scripts/base/00-repos.sh
+COPY gems/scripts/base/00-repos.nu /tmp/scripts/base/00-repos.nu
+RUN nu /tmp/scripts/base/00-repos.nu
 
-COPY gems/scripts/bootstrap/00-bootc.sh /tmp/scripts/bootstrap/00-bootc.sh
-RUN bash /tmp/scripts/bootstrap/00-bootc.sh
+COPY gems/scripts/bootstrap/00-bootc.nu /tmp/scripts/bootstrap/00-bootc.nu
+RUN nu /tmp/scripts/bootstrap/00-bootc.nu
 
 
-COPY gems/scripts/base/boot/00-kernel.sh /tmp/scripts/base/boot/00-kernel.sh
-RUN bash /tmp/scripts/base/boot/00-kernel.sh
+COPY gems/scripts/base/boot/00-kernel.nu /tmp/scripts/base/boot/00-kernel.nu
+RUN nu /tmp/scripts/base/boot/00-kernel.nu
 
-COPY gems/scripts/base/drivers/nvidia.sh /tmp/scripts/base/drivers/nvidia.sh
-RUN bash /tmp/scripts/base/drivers/nvidia.sh
+COPY gems/scripts/base/drivers/nvidia.nu /tmp/scripts/base/drivers/nvidia.nu
+RUN nu /tmp/scripts/base/drivers/nvidia.nu
 
-COPY gems/scripts/base/drivers/external.sh /tmp/scripts/base/drivers/external.sh
-RUN bash /tmp/scripts/base/drivers/external.sh
+COPY gems/scripts/base/drivers/external.nu /tmp/scripts/base/drivers/external.nu
+RUN nu /tmp/scripts/base/drivers/external.nu
 
-COPY gems/scripts/base/10-packages.sh /tmp/scripts/base/10-packages.sh
-RUN bash /tmp/scripts/base/10-packages.sh
+COPY gems/scripts/base/10-packages.nu /tmp/scripts/base/10-packages.nu
+RUN nu /tmp/scripts/base/10-packages.nu
 
 COPY gems/system_files/ /
-COPY gems/scripts/base/20-services.sh /tmp/scripts/base/20-services.sh
-RUN bash /tmp/scripts/base/20-services.sh
+COPY gems/scripts/base/20-services.nu /tmp/scripts/base/20-services.nu
+RUN nu /tmp/scripts/base/20-services.nu
 
-COPY gems/scripts/desktop/00-core.sh /tmp/scripts/desktop/00-core.sh
-RUN bash /tmp/scripts/desktop/00-core.sh
+COPY gems/scripts/desktop/00-core.nu /tmp/scripts/desktop/00-core.nu
+RUN nu /tmp/scripts/desktop/00-core.nu
 
-COPY gems/scripts/desktop/10-packages.sh /tmp/scripts/desktop/10-packages.sh
-RUN bash /tmp/scripts/desktop/10-packages.sh
+COPY gems/scripts/desktop/10-packages.nu /tmp/scripts/desktop/10-packages.nu
+RUN nu /tmp/scripts/desktop/10-packages.nu
 
-COPY gems/scripts/desktop/20-fonts.sh /tmp/scripts/desktop/20-fonts.sh
-RUN bash /tmp/scripts/desktop/20-fonts.sh
+COPY gems/scripts/desktop/20-fonts.nu /tmp/scripts/desktop/20-fonts.nu
+RUN nu /tmp/scripts/desktop/20-fonts.nu
 
-COPY gems/scripts/base/boot/10-initramfs.sh /tmp/scripts/base/boot/10-initramfs.sh
-RUN bash /tmp/scripts/base/boot/10-initramfs.sh
+COPY gems/scripts/base/boot/10-initramfs.nu /tmp/scripts/base/boot/10-initramfs.nu
+RUN nu /tmp/scripts/base/boot/10-initramfs.nu
 
-COPY gems/scripts/final/clean.sh /tmp/scripts/final/clean.sh
-RUN bash /tmp/scripts/final/clean.sh
+COPY gems/scripts/final/clean.nu /tmp/scripts/final/clean.nu
+RUN nu /tmp/scripts/final/clean.nu
 
-COPY gems/scripts/final/00-rootfs.sh /tmp/scripts/final/00-rootfs.sh
-RUN bash /tmp/scripts/final/00-rootfs.sh
+COPY gems/scripts/final/00-rootfs.nu /tmp/scripts/final/00-rootfs.nu
+RUN nu /tmp/scripts/final/00-rootfs.nu
 
 COPY gems/scripts/final/userconv /tmp/scripts/final/userconv
 RUN python3 /tmp/scripts/final/userconv

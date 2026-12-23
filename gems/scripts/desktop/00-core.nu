@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 
-set -ouex pipefail
-source /tmp/scripts/assets/package.sh
+source ../assets/live.nu
+source ../assets/package.nu
 
 # Sync repos again in case a mirror sync is in progress
 pkgup
 
-PACKAGES=(
+let PACKAGES = [
     kde-plasma-desktop
     dolphin
     konsole
@@ -27,21 +27,21 @@ PACKAGES=(
     klassy
     plasma-widgets-addons
     kde-config-tablet
-)
+]
 
-pkgin "${PACKAGES[@]}"
+pkgin $PACKAGES
 
 # Remove PackageKit backend for Discover
-rm -v /usr/lib/x86_64-linux-gnu/qt6/plugins/discover/packagekit-backend.so /usr/lib/x86_64-linux-gnu/qt6/plugins/discover-notifier/DiscoverPackageKitNotifier.so
+x ^rm -v /usr/lib/x86_64-linux-gnu/qt6/plugins/discover/packagekit-backend.so /usr/lib/x86_64-linux-gnu/qt6/plugins/discover-notifier/DiscoverPackageKitNotifier.so
 
-DEBIAN_FRONTEND=noninteractive pacstall --quiet --nosandbox --disable-prompts -I kf6-servicemenus-imagetools deepinv20-white-cursors-git
+#DEBIAN_FRONTEND=noninteractive x pacstall --quiet --nosandbox --disable-prompts -I kf6-servicemenus-imagetools deepinv20-white-cursors-git
 
-REMOVE_PACKAGES=(
+let REMOVE_PACKAGES = [
     konqueror
     kfind
     kwrite
-)
+]
 
-pkgrm "${REMOVE_PACKAGES[@]}"
+pkgrm $REMOVE_PACKAGES
 
-systemctl enable plasmalogin
+x systemctl enable plasmalogin

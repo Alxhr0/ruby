@@ -1,10 +1,9 @@
-#!/usr/bin/env bash
+#!/usr/bin/env nu
 
-source /tmp/scripts/assets/package.sh
+source /tmp/scripts/assets/package.nu
+source /tmp/scripts/assets/live.nu
 
-set -ouex pipefail
-
-PKGS=(
+let PKGS = [
     linux-image-generic
     linux-headers-generic
     firmware-linux
@@ -15,7 +14,7 @@ PKGS=(
     firmware-atheros
     intel-microcode
     amd64-microcode
-)
+]
 
-pkgin "${PKGS[@]}"
+pkgin $PKGS
 pkgclean

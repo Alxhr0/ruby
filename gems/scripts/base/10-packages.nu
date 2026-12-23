@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 
-set -ouex pipefail
-source /tmp/scripts/assets/package.sh
+source ../assets/live.nu
+source ../assets/package.nu
 
-CORE_PKGS=(
+let CORE_PKGS = [
     btrfs-progs
     bubblewrap
     dosfstools
@@ -35,11 +35,11 @@ CORE_PKGS=(
     just
     dialog
     plymouth
-)
+]
 
-pkgin "${CORE_PKGS[@]}"
+pkgin $CORE_PKGS
 
-PKGS=(
+let PKGS = [
     fastfetch
     hyfetch
     eza
@@ -50,13 +50,13 @@ PKGS=(
     distrobox
     zoxide
     fd-find
-)
+]
 
-pkgin "${PKGS[@]}"
+pkgin $PKGS
 
-echo "Installing Pacstall."
+x echo "Installing Pacstall."
 
-echo -e "y\n" | bash -c "$(curl -fsSL https://pacstall.dev/q/install)"
-pacstall -A "https://github.com/alxhr0/aurora"
+x bash -c 'echo -e "y\n" | bash -c "$(curl -fsSL https://pacstall.dev/q/install)"'
+x pacstall -A "https://github.com/alxhr0/aurora"
 
-DEBIAN_FRONTEND=noninteractive pacstall --quiet --nosandbox --disable-prompts -I hourglass
+DEBIAN_FRONTEND=noninteractive x pacstall --quiet --nosandbox --disable-prompts -I hourglass
