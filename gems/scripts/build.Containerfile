@@ -46,11 +46,11 @@ RUN nu /tmp/scripts/desktop/20-fonts.nu
 COPY gems/scripts/base/boot/10-initramfs.nu /tmp/scripts/base/boot/10-initramfs.nu
 RUN nu /tmp/scripts/base/boot/10-initramfs.nu
 
-COPY gems/scripts/final/clean.nu /tmp/scripts/final/clean.nu
-RUN nu /tmp/scripts/final/clean.nu
-
 COPY gems/scripts/final/00-rootfs.nu /tmp/scripts/final/00-rootfs.nu
 RUN nu /tmp/scripts/final/00-rootfs.nu
+
+COPY gems/scripts/final/clean.nu /tmp/scripts/final/clean.nu
+RUN nu /tmp/scripts/final/clean.nu
 
 COPY gems/scripts/final/userconv /tmp/scripts/final/userconv
 RUN python3 /tmp/scripts/final/userconv

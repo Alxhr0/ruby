@@ -13,10 +13,11 @@ x wget $"https://github.com/Vencord/Vesktop/releases/download/v($VESKTOP_LATEST_
 x wget https://mega.nz/linux/repo/Debian_testing/amd64/megasync-Debian_testing_amd64.deb -P /tmp
 x wget https://mega.nz/linux/repo/Debian_testing/amd64/dolphin-megasync-Debian_testing_amd64.deb -P /tmp
 
-#let VERSION_CODENAME = (open /etc/os-release | find VERSION_CODENAME | split column "=" | get column1 | to text | str trim)
-#let GHOSTTY_LATEST_VERSION = (http get https://api.github.com/repos/mkasberg/ghostty-ubuntu/releases/latest | get tag_name)
+let VERSION_CODENAME = (open /etc/os-release | lines | parse "{key}={value}" | where key == "VERSION_CODENAME" | get value.0)
+let GHOSTTY_LATEST_VERSION = (http get https://api.github.com/repos/mkasberg/ghostty-ubuntu/releases/latest | get tag_name)
+let GHOSTTY_FILE_VERSION = ($GHOSTTY_LATEST_VERSION | str replace "-ppa" ".ppa")
 
-#x wget $"https://github.com/mkasberg/ghostty-ubuntu/releases/download/($GHOSTTY_LATEST_VERSION)/ghostty_($GHOSTTY_LATEST_VERSION)_amd64_($VERSION_CODENAME).deb"
+x wget $"https://github.com/mkasberg/ghostty-ubuntu/releases/download/($GHOSTTY_LATEST_VERSION)/ghostty_($GHOSTTY_FILE_VERSION)_amd64_($VERSION_CODENAME).deb" -P /tmp
 
 let PACKAGES = [
     steam
@@ -25,7 +26,7 @@ let PACKAGES = [
     kitty
     floorp
     $"/tmp/vesktop_($VESKTOP_LATEST_VERSION)_amd64.deb"
-    #$"/tmp/ghostty_($GHOSTTY_LATEST_VERSION)_amd64_($VERSION_CODENAME).deb"
+    $"/tmp/ghostty_($GHOSTTY_FILE_VERSION)_amd64_($VERSION_CODENAME).deb"
     /tmp/megasync-Debian_testing_amd64.deb
     /tmp/dolphin-megasync-Debian_testing_amd64.deb
 ]

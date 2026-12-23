@@ -30,15 +30,25 @@ WantedBy=local-fs.target
     x ^systemctl enable $"($name).mount"
 }
 
-x bind-var home /var/home "0755"
-x bind-var root /var/roothome "0700"
-x bind-var mnt /var/mnt "0755"
+bind-var home /var/home "0755"
+bind-var root /var/roothome "0700"
+bind-var mnt /var/mnt "0755"
 
 r#'d /var/lib/libvirt          0755 root root -
 d /var/lib/libvirt/secrets  0700 root root -
-'# | x ^install -Dm644 /dev/stdin /usr/lib/tmpfiles.d/libvirt-secrets.conf
+'# | save -f  /usr/lib/tmpfiles.d/libvirt-secrets.conf
 
-x ^rm -rf /boot /usr/local /srv /var /usr/lib/sysimage/log
+# Keep the dpkg database with the image instead of in /var
+if ("/var/lib/dpkg" | path type) == "dir" {
+    ^mkdir -p /usr/lib/sysimage
+    ^mv /var/lib/dpkg /usr/lib/sysimage/dpkg
+}
+
+"L+ /var/lib/dpkg - - - - /usr/lib/sysimage/dpkg\n"
+| save -f /usr/lib/tmpfiles.d/dpkg.conf
+
+
+x ^rm -rf /boot /usr/local /srv /usr/lib/sysimage/log
 
 x ^rm -rf /snap
 x ^mkdir /snap
@@ -56,9 +66,12 @@ Options=bind
 
 [Install]
 WantedBy=local-fs.target
-'# | x ^install -Dm644 /dev/stdin /usr/lib/systemd/system/snap.mount
+'# | save -f /usr/lib/systemd/system/snap.mount
 
 x ^systemctl enable snap.mount
+
+^find /var -mindepth 1 -maxdepth 1 -type d '!' -name cache -exec rm -rf '{}' +
+^find /var/cache -mindepth 1 -maxdepth 1 -type d -exec rm -rf '{}' +
 
 x ^mkdir -p /sysroot /boot /usr/lib/ostree /var /nix
 
@@ -87,8 +100,9 @@ makestep 1.0 3
 rtcsync
 ntsdumpdir /var/lib/chrony
 logdir /var/log/chrony
-" | save -f /etc/chrony.conf
+" | save -f /etc/chrony/chrony.conf
 
-"d /var/lib/chrony 0750 chrony chrony\n" | save --append /usr/lib/tmpfiles.d/chrony.conf
+"d /var/lib/chrony 0750 _chrony _chrony -\nd /var/log/chrony 0750 _chrony _chrony -\n"
+| save -f /usr/lib/tmpfiles.d/chrony.conf
 
 "[Match]\nType=ether\n\n[Network]\nDHCP=yes\n" | save -f /usr/lib/systemd/network/20-wired.network

@@ -40,6 +40,7 @@ let REMOVE_PACKAGES = [
     konqueror
     kfind
     kwrite
+    build-essential
 ]
 
 pkgrm $REMOVE_PACKAGES
