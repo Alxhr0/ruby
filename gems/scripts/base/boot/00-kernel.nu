@@ -1,7 +1,7 @@
 #!/usr/bin/env nu
 
-source /tmp/scripts/assets/package.nu
-source /tmp/scripts/assets/live.nu
+source ../../assets/package.nu
+source ../../assets/live.nu
 
 let PKGS = [
     linux-image-generic
