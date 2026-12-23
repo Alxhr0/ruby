@@ -16,7 +16,7 @@ let NERD_FONTS = [
     JetBrainsMono
 ]
 
-let LATEST_VERSION = (http get https://api.github.com/repos/ryanoasis/nerd-fonts/releases/latest | get tag_name)
+let LATEST_VERSION = resolve_latest_version "ryanoasis/nerd-fonts"
 
 for font in $NERD_FONTS {
     x wget $"https://github.com/ryanoasis/nerd-fonts/releases/download/($LATEST_VERSION)/($font).tar.xz" -P /tmp
