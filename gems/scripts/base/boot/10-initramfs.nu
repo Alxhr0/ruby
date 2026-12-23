@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/usr/bin/env nu
 
 source ../../assets/live.nu
 

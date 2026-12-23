@@ -1,6 +1,6 @@
-#!/usr/bin/env bash
+#!/usr/bin/env nu
 
-source /tmp/scripts/assets/live.nu
+source ../assets/live.nu
 
 
 x systemctl enable NetworkManager snapd snapd.apparmor setup-nix
