@@ -41,7 +41,6 @@ pkgin $CORE_PKGS
 
 let PKGS = [
     fastfetch
-    hyfetch
     eza
     bat
     btop
@@ -59,4 +58,4 @@ x echo "Installing Pacstall."
 x bash -c 'echo -e "y\n" | bash -c "$(curl -fsSL https://pacstall.dev/q/install)"'
 x pacstall -A "https://github.com/alxhr0/aurora"
 
-DEBIAN_FRONTEND=noninteractive x pacstall --quiet --nosandbox --disable-prompts -I hourglass
+DEBIAN_FRONTEND=noninteractive x pacstall --quiet --nosandbox --disable-prompts -I hourglass hyfetch
