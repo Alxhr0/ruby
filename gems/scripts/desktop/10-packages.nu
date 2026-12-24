@@ -7,7 +7,7 @@ if (^dpkg -s firefox-esr | complete).exit_code == 0 {
    pkgpurge [firefox-esr]
 }
 
-let VESKTOP_LATEST_VERSION = resolve_latest_version "Vencord/Vesktop"
+let VESKTOP_LATEST_VERSION = resolve_latest_version "Vencord/Vesktop" | str replace "v" ""
 
 x wget $"https://github.com/Vencord/Vesktop/releases/download/v($VESKTOP_LATEST_VERSION)/vesktop_($VESKTOP_LATEST_VERSION)_amd64.deb" -P /tmp
 x wget https://mega.nz/linux/repo/Debian_testing/amd64/megasync-Debian_testing_amd64.deb -P /tmp
