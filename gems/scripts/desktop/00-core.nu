@@ -27,6 +27,7 @@ let PACKAGES = [
     klassy
     plasma-widgets-addons
     kde-config-tablet
+    libnotify-bin
 ]
 
 pkgin $PACKAGES
