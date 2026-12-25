@@ -1,6 +1,7 @@
 #!/usr/bin/env nu
 
 source ../assets/live.nu
+source ../assets/package.nu
 
 #"HOME=/var/home\n" | save --append /etc/default/useradd
 
@@ -38,7 +39,9 @@ r#'d /var/lib/libvirt          0755 root root -
 d /var/lib/libvirt/secrets  0700 root root -
 '# | save -f  /usr/lib/tmpfiles.d/libvirt-secrets.conf
 
-# Keep the dpkg database with the image instead of in /var
+# Remove unneeded packages and keep the dpkg database with the image instead of in /var
+pkgarm
+
 if ("/var/lib/dpkg" | path type) == "dir" {
     ^mkdir -p /usr/lib/sysimage
     ^mv /var/lib/dpkg /usr/lib/sysimage/dpkg
