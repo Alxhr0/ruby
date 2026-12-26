@@ -25,7 +25,7 @@ def resolve_latest_version [repo: string, prefix?: string, --retries: int = 3]: 
 }
 
 def pkgin [ package: list<string> ] {
-    DEBIAN_FRONTEND=noninteractive x apt install -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y ...$package
+    DEBIAN_FRONTEND=noninteractive x apt install -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y --allow-downgrades ...$package
 }
 
 def pkgrm [ package: list<string> ] {
@@ -45,7 +45,7 @@ def pkgup [] {
 }
 
 def pkgupg [] {
-    DEBIAN_FRONTEND=noninteractive x apt upgrade -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y
+    DEBIAN_FRONTEND=noninteractive x apt upgrade -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" -y --allow-downgrades
 }
 
 def pkgclean [] {

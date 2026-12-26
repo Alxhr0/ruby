@@ -4,8 +4,7 @@ source ../../assets/package.nu
 source ../../assets/live.nu
 
 let PKGS = [
-    linux-image-generic
-    linux-headers-generic
+    kernel-pika-nvidia
     firmware-linux
     firmware-linux-nonfree
     firmware-misc-nonfree
